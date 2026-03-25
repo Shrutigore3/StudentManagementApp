@@ -1,41 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FB"
-    android:padding="20dp">
+    android:background="#F4F6FB">
 
+    <!-- Header -->
     <LinearLayout
+        android:id="@+id/headerRegister"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="220dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/header_gradient">
 
-        <!-- Title -->
+        <ImageView
+            android:layout_width="85dp"
+            android:layout_height="85dp"
+            android:src="@drawable/ic_launcher_foreground"
+            android:background="@drawable/circle_background"
+            android:padding="8dp"/>
+
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:text="Create Account"
-            android:textSize="24sp"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:gravity="center"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginTop="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
-        <!-- Card Layout -->
+    </LinearLayout>
+
+    <!-- Register Card -->
+    <ScrollView
+        android:layout_below="@id/headerRegister"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@android:color/white"
-            android:padding="20dp"
-            android:elevation="6dp">
+            android:background="@drawable/card_design"
+            android:padding="20dp">
 
-            <!-- User Type -->
+            <!-- Register As -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:text="Register As"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="16sp"
+                android:layout_marginBottom="10dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
 
             <RadioGroup
                 android:id="@+id/rgUserType"
@@ -59,9 +77,9 @@
                 android:hint="Email Address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:background="@drawable/edittext_style"
                 android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:layout_marginTop="16dp"
                 android:inputType="textEmailAddress"/>
 
             <!-- User ID -->
@@ -70,29 +88,29 @@
                 android:hint="User ID"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:background="@drawable/edittext_style"
                 android:padding="12dp"
-                android:background="@android:drawable/edit_text"/>
+                android:layout_marginTop="12dp"/>
 
-            <!-- Student Field -->
+            <!-- Enrollment -->
             <EditText
                 android:id="@+id/edtEnrollNo"
-                android:hint="Enrollment Number (Student Only)"
+                android:hint="Enrollment Number"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:background="@drawable/edittext_style"
                 android:padding="12dp"
-                android:background="@android:drawable/edit_text"/>
+                android:layout_marginTop="12dp"/>
 
-            <!-- Staff Field -->
+            <!-- Staff Code -->
             <EditText
                 android:id="@+id/edtStaffCode"
-                android:hint="Staff Code (Staff Only)"
+                android:hint="Staff Code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:background="@drawable/edittext_style"
                 android:padding="12dp"
-                android:background="@android:drawable/edit_text"/>
+                android:layout_marginTop="12dp"/>
 
             <!-- Password -->
             <EditText
@@ -100,20 +118,23 @@
                 android:hint="Password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:background="@drawable/edittext_style"
                 android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:inputType="textPassword"/>
+                android:layout_marginTop="12dp"
+                android:inputType="textPassword|textNoSuggestions"/>
 
             <!-- Register Button -->
             <Button
                 android:id="@+id/btnRegister"
                 android:text="Register"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="50dp"
                 android:layout_marginTop="20dp"
-                android:padding="12dp"/>
+                android:backgroundTint="#4A6CF7"
+                android:textColor="#FFFFFF"/>
+
         </LinearLayout>
 
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+
+</RelativeLayout>
